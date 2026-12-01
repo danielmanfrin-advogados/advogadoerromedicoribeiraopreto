@@ -1,0 +1,56 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Erro Médico em Ribeirão Preto"
+    },
+    {
+      "path": "/servicos/orientacao-a-pacientes/",
+      "title": "Orientação jurídica para pacientes"
+    },
+    {
+      "path": "/servicos/defesa-de-medicos/",
+      "title": "Orientação e defesa de médicos"
+    },
+    {
+      "path": "/servicos/processos-etico-profissionais/",
+      "title": "Orientação em processos ético-profissionais"
+    },
+    {
+      "path": "/bairros/centro/",
+      "title": "Erro Médico no Centro"
+    },
+    {
+      "path": "/bairros/jardim-botanico/",
+      "title": "Erro Médico no Jardim Botânico"
+    },
+    {
+      "path": "/bairros/nova-alianca/",
+      "title": "Erro Médico no Nova Aliança"
+    },
+    {
+      "path": "/bairros/vila-tiberio/",
+      "title": "Erro Médico no Vila Tibério"
+    },
+    {
+      "path": "/bairros/bonfim-paulista/",
+      "title": "Erro Médico no Bonfim Paulista"
+    },
+    {
+      "path": "/bairros/campos-eliseos/",
+      "title": "Erro Médico no Campos Elíseos"
+    },
+    {
+      "path": "/sobre/",
+      "title": "Sobre"
+    },
+    {
+      "path": "/perguntas-frequentes/",
+      "title": "Perguntas frequentes"
+    },
+    {
+      "path": "/politica-de-privacidade/",
+      "title": "Política de privacidade"
+    }
+  ]
+}

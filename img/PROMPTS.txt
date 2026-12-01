@@ -1,0 +1,7 @@
+Imagens geradas incluídas localmente em JPG otimizados, com dimensões adequadas para o uso no site. Os prompts abaixo permitem reproduzir/substituir as imagens no futuro. Fotos são ilustrativas, sem representação de profissional, paciente ou estabelecimento real.
+
+hero.jpg (16:9): fotografia documental de mesa de consulta com pasta médica fechada, estetoscópio discreto e papéis virados para baixo, luz natural, sem texto legível, logotipo ou pessoa identificável.
+sobre.jpg (4:3): mesa simples com pasta médica sem marca, papéis sem dados e caderno, fotografia amadora natural, sem texto/logotipo.
+orientacao-a-pacientes.jpg (4:3): mãos organizando documentos genéricos de saúde sem texto legível, ambiente cotidiano, sem rosto identificável ou publicidade.
+defesa-de-medicos.jpg (4:3): jaleco em cadeira ao lado de pasta fechada e caderno, luz natural, sem pessoas identificáveis ou logotipos.
+processos-etico-profissionais.jpg (4:3): pasta e folhas sem texto legível, estetoscópio discreto ao fundo, mesa simples e luz natural, sem marcas ou pessoas.

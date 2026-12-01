@@ -1,0 +1,36 @@
+DOMÍNIO BASE: https://advogadoerromedicoribeiraopreto.vercel.app
+
+ERRO MÉDICO EM RIBEIRÃO PRETO
+
+Projeto HTML estático, sem dependências de aplicação. As páginas estão em arquivos HTML reais, com conteúdo já presente no código-fonte. O projeto é um pacote inicial; confirme os contatos e as regras de publicidade jurídica com o advogado antes de publicar.
+
+ATENÇÃO SOBRE CONTATOS E PUBLICIDADE
+O formato de venda ou repasse de leads descrito no briefing não foi implementado. A publicidade da advocacia deve ser informativa e não pode configurar captação de clientela ou mercantilização. O Provimento CFOAB 205/2021 define captação como mecanismos ativos destinados a angariar clientes por indução à contratação ou estímulo do litígio. O site oficial da OAB publicou cartilha esclarecendo que links de contato e WhatsApp podem ser informativos, sem captação. Este projeto não tem formulário de caso nem envia relatos a terceiros; os links de contato vão diretamente ao número que o advogado autorizar e a um link visível para o site oficial. Peça revisão profissional das páginas e da estratégia de divulgação antes de veicular anúncios.
+Referências: https://eticaedisciplina.oab.org.br/assets/docs/Provimento%20n.%20205.2021%20-%20Publicidade.pdf
+https://www.oab.org.br/noticia/62451/cartilha-oferece-esclarecimentos-e-diretrizes-eticas-sobre-publicidade-para-advogados
+
+1. CONFIGURAR O TELEFONE E O WHATSAPP
+Abra `config.js`. Troque `whatsapp` e `telefone` pelos números autorizados, usando apenas dígitos e incluindo 55 + DDD. O número 5516900000000 é provisório e não deve permanecer na versão publicada. Edite também a mensagem padrão se necessário. Todas as páginas compartilham esse arquivo.
+
+2. REGISTRO DE VISUALIZAÇÕES E CLIQUES
+`tracker.js` envia ao endpoint configurado registros técnicos de visualização, clique em WhatsApp/telefone e nos links externos oficiais marcados para registro. O registro não inclui nome, e-mail, CPF nem o conteúdo digitado pelo usuário em conversa. A mensagem pré-preenchida e parâmetros de campanha podem ser registrados. A aba Cliques recebe a ação `visualizacao` para medir acessos e ações `whatsapp`/`ligar` para botões. Confira quem tem acesso à planilha e atualize a política de privacidade se mudar os campos.
+
+3. ATUALIZAR O APPS SCRIPT NA PLANILHA
+Abra a planilha Google e acesse Extensões > Apps Script. Cole `apps-script/Code.gs` no editor, execute `setup()` uma vez e autorize as permissões. Para atualizar uma implantação existente: Implantar > Gerenciar implantações > editar a implantação existente > Nova versão > Implantar. Mantenha o acesso como “Qualquer pessoa” se esse for o requisito do endpoint. A URL /exec indicada em `config.js` deve permanecer a mesma.
+
+Para relatório por site, na aba Cliques selecione Inserir > Tabela dinâmica. Coloque `Site` em Linhas e `Botão` em Valores, com resumo por contagem. A ação `visualizacao` permite observar acessos, e `whatsapp` e `ligar` mostram interações com canais.
+
+4. PUBLICAÇÃO NO GITHUB E VERCEL
+Envie os arquivos deste diretório para um repositório chamado `advogadoerromedicoribeiraopreto`. Importe-o na Vercel. A configuração em `vercel.json` usa `npm run build`, pasta de saída `dist`, clean URLs e barra final. O projeto não tem dependências. Para testar localmente: `npm install` e `npm run build`.
+
+5. GOOGLE SEARCH CONSOLE
+Cadastre o domínio ou prefixo de URL no Google Search Console, confirme a propriedade pelo método indicado pelo Google e envie `https://advogadoerromedicoribeiraopreto.vercel.app/sitemap.xml`. Revise se o domínio real corresponde ao configurado no topo deste arquivo, em canonicals e no sitemap antes de indexar.
+
+6. IMAGENS
+As cinco imagens ilustrativas geradas estão incluídas em `img/` como JPG otimizados, nos arquivos `hero.jpg`, `sobre.jpg`, `orientacao-a-pacientes.jpg`, `defesa-de-medicos.jpg` e `processos-etico-profissionais.jpg`. As páginas e as imagens sociais usam caminhos locais, portanto o pacote pode ser hospedado fora do Manus. Quando houver fotos reais autorizadas, substitua os arquivos mantendo os nomes e proporções. Não use nomes, rostos ou dados identificáveis de pacientes.
+
+7. PERFIL DO GOOGLE
+Um Perfil da Empresa no Google só deve ser criado se houver prestador com endereço real elegível e informações confirmadas. Este site não inventa endereço, CNPJ, telefone ou avaliações.
+
+8. CONTEÚDO JURÍDICO
+O conteúdo é informativo e não substitui consulta individual. Resultado desfavorável, isoladamente, não permite concluir que houve erro médico. Prazos, responsabilidades, providências e eventual atuação devem ser confirmados para cada situação. A atuação para pessoas em lados distintos depende de verificação de conflito de interesses e sigilo.
