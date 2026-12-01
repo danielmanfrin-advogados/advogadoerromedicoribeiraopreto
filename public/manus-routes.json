@@ -2,55 +2,55 @@
   "routes": [
     {
       "path": "/",
-      "title": "Erro Médico em Ribeirão Preto"
+      "title": "Erro Médico em Ribeirão Preto | Dr. Daniel Manfrin"
     },
     {
       "path": "/servicos/orientacao-a-pacientes/",
-      "title": "Orientação jurídica para pacientes"
+      "title": "Orientação para pacientes | Daniel Manfrin"
     },
     {
       "path": "/servicos/defesa-de-medicos/",
-      "title": "Orientação e defesa de médicos"
+      "title": "Defesa de médicos | Daniel Manfrin"
     },
     {
       "path": "/servicos/processos-etico-profissionais/",
-      "title": "Orientação em processos ético-profissionais"
+      "title": "Processos ético-profissionais | Daniel Manfrin"
     },
     {
       "path": "/bairros/centro/",
-      "title": "Erro Médico no Centro"
+      "title": "Erro Médico no Centro | Daniel Manfrin"
     },
     {
       "path": "/bairros/jardim-botanico/",
-      "title": "Erro Médico no Jardim Botânico"
+      "title": "Erro Médico no Jardim Botânico | Daniel Manfrin"
     },
     {
       "path": "/bairros/nova-alianca/",
-      "title": "Erro Médico no Nova Aliança"
+      "title": "Erro Médico em Nova Aliança | Daniel Manfrin"
     },
     {
       "path": "/bairros/vila-tiberio/",
-      "title": "Erro Médico no Vila Tibério"
+      "title": "Erro Médico na Vila Tibério | Daniel Manfrin"
     },
     {
       "path": "/bairros/bonfim-paulista/",
-      "title": "Erro Médico no Bonfim Paulista"
+      "title": "Erro Médico em Bonfim Paulista | Daniel Manfrin"
     },
     {
       "path": "/bairros/campos-eliseos/",
-      "title": "Erro Médico no Campos Elíseos"
+      "title": "Erro Médico em Campos Elíseos | Daniel Manfrin"
     },
     {
       "path": "/sobre/",
-      "title": "Sobre"
+      "title": "Sobre Daniel Manfrin | Erro Médico RP"
     },
     {
       "path": "/perguntas-frequentes/",
-      "title": "Perguntas frequentes"
+      "title": "Dúvidas sobre erro médico | Daniel Manfrin"
     },
     {
       "path": "/politica-de-privacidade/",
-      "title": "Política de privacidade"
+      "title": "Privacidade | Daniel Manfrin"
     }
   ]
 }

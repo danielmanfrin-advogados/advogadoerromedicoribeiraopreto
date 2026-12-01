@@ -1,8 +1,8 @@
 DOMÍNIO BASE: https://advogadoerromedicoribeiraopreto.vercel.app
 
-ERRO MÉDICO EM RIBEIRÃO PRETO
+ERRO MÉDICO EM RIBEIRÃO PRETO — DR. DANIEL MANFRIN
 
-Projeto HTML estático, sem dependências de aplicação. As páginas estão em arquivos HTML reais, com conteúdo já presente no código-fonte. O projeto é um pacote inicial; confirme os contatos e as regras de publicidade jurídica com o advogado antes de publicar.
+Projeto HTML estático, sem dependências de aplicação. As páginas estão em arquivos HTML reais, com conteúdo já presente no código-fonte. O endereço, telefone/WhatsApp e a identificação profissional foram conferidos no site oficial em 1º de dezembro de 2026; revalide-os e revise as regras de publicidade jurídica com o advogado antes de publicar.
 
 ATENÇÃO SOBRE CONTATOS E PUBLICIDADE
 O formato de venda ou repasse de leads descrito no briefing não foi implementado. A publicidade da advocacia deve ser informativa e não pode configurar captação de clientela ou mercantilização. O Provimento CFOAB 205/2021 define captação como mecanismos ativos destinados a angariar clientes por indução à contratação ou estímulo do litígio. O site oficial da OAB publicou cartilha esclarecendo que links de contato e WhatsApp podem ser informativos, sem captação. Este projeto não tem formulário de caso nem envia relatos a terceiros; os links de contato vão diretamente ao número que o advogado autorizar e a um link visível para o site oficial. Peça revisão profissional das páginas e da estratégia de divulgação antes de veicular anúncios.
@@ -10,7 +10,12 @@ Referências: https://eticaedisciplina.oab.org.br/assets/docs/Provimento%20n.%20
 https://www.oab.org.br/noticia/62451/cartilha-oferece-esclarecimentos-e-diretrizes-eticas-sobre-publicidade-para-advogados
 
 1. CONFIGURAR O TELEFONE E O WHATSAPP
-Abra `config.js`. Troque `whatsapp` e `telefone` pelos números autorizados, usando apenas dígitos e incluindo 55 + DDD. O número 5516900000000 é provisório e não deve permanecer na versão publicada. Edite também a mensagem padrão se necessário. Todas as páginas compartilham esse arquivo.
+Abra `config.js` para revisar os números centralizados. WhatsApp e telefone estão configurados como 5516993234658, publicados como telefone/WhatsApp na página oficial de contato de Daniel Manfrin. Use apenas dígitos, com 55 + DDD. Todas as páginas compartilham esse arquivo e a mensagem padrão pode ser editada.
+
+IDENTIFICAÇÃO PROFISSIONAL E FONTES OFICIAIS
+A página oficial de contato publica Av. Pres. Castelo Branco n. 1240, Ribeirão Preto - SP, CEP 14096-560, e o telefone/WhatsApp (16) 99323-4658. O artigo oficial sobre erro médico identifica Daniel Manfrin como advogado especialista em Direito à Saúde, OAB/SP 215.246. A fonte não declara especificamente “especialista em erro médico”; o site usa a formulação respaldada “especialista em Direito à Saúde” e menciona erro médico como tema relacionado.
+Fontes: https://www.danielmanfrin.adv.br/contact/
+https://www.danielmanfrin.adv.br/blog/erro-medico-a-importancia-de-um-advogado-especialista/
 
 2. REGISTRO DE VISUALIZAÇÕES E CLIQUES
 `tracker.js` envia ao endpoint configurado registros técnicos de visualização, clique em WhatsApp/telefone e nos links externos oficiais marcados para registro. O registro não inclui nome, e-mail, CPF nem o conteúdo digitado pelo usuário em conversa. A mensagem pré-preenchida e parâmetros de campanha podem ser registrados. A aba Cliques recebe a ação `visualizacao` para medir acessos e ações `whatsapp`/`ligar` para botões. Confira quem tem acesso à planilha e atualize a política de privacidade se mudar os campos.
