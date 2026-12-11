@@ -1,8 +1,7 @@
 {
   "name": "advogadoerromedicoribeiraopreto",
-  "private": true,
   "version": "1.0.0",
-  "type": "module",
+  "private": true,
   "scripts": {
     "build": "node build.js"
   }

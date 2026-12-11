@@ -1,86 +1,78 @@
 (function () {
-  var C = window.SITE_CONFIG || {};
-  function so(s) { return String(s || '').replace(/\D/g, ''); }
-
-  // Ajusta os links a partir do config.js
-  var links = document.querySelectorAll('[data-acao]');
-  for (var i = 0; i < links.length; i++) {
-    var a = links[i], acao = a.getAttribute('data-acao');
-    if (acao === 'whatsapp') {
-      var msg = a.getAttribute('data-msg') || C.mensagem || '';
-      a.href = 'https://wa.me/' + so(C.whatsapp) + '?text=' + encodeURIComponent(msg);
-      a.target = '_blank'; a.rel = 'noopener';
-    } else if (acao === 'ligar') {
-      a.href = 'tel:+' + so(C.telefone);
-    }
-  }
-
-  // Barra de pedido rápido da página inicial
-  var rapido = document.getElementById('rapido');
-  if (rapido) {
-    var onde = document.getElementById('r-onde'), oque = document.getElementById('r-oque');
-    var botao = rapido.querySelector('[data-acao]');
-    var atualizar = function () {
-      var cidade = C.cidade || 'Ribeirão Preto', lugar;
-      if (onde.value === '__regiao') lugar = 'na região de ' + cidade;
-      else if (onde.value) lugar = 'no bairro ' + onde.value + ', em ' + cidade;
-      else lugar = 'em ' + cidade;
-      var m = 'Olá! Vim pelo site e gostaria de ' + oque.value + ' ' + lugar + '.';
-      botao.setAttribute('data-msg', m);
-      botao.href = 'https://wa.me/' + so(C.whatsapp) + '?text=' + encodeURIComponent(m);
-    };
-    onde.addEventListener('change', atualizar);
-    oque.addEventListener('change', atualizar);
-    atualizar();
-  }
+  "use strict";
+  var cfg = window.SITE_CONFIG || {};
+  var endpoint = cfg.endpoint || "";
+  if (!endpoint) return;
 
   function sessao() {
     try {
-      var s = sessionStorage.getItem('sid');
-      if (!s) { s = Math.random().toString(36).slice(2, 10); sessionStorage.setItem('sid', s); }
-      return s;
-    } catch (e) { return ''; }
-  }
-
-  function param(nome) {
-    try { return new URLSearchParams(location.search).get(nome) || ''; } catch (e) { return ''; }
-  }
-
-  function registrar(acao, local, detalhe) {
-    if (!C.endpoint) return;
-    var d = {
-      site: C.site || location.hostname,
-      nicho: C.nicho || '',
-      acao: acao,
-      local: local || '',
-      pagina: location.pathname,
-      titulo: document.title,
-      origem: document.referrer || '',
-      utm_source: param('utm_source'),
-      utm_medium: param('utm_medium'),
-      utm_campaign: param('utm_campaign'),
-      utm_term: param('utm_term'),
-      gclid: param('gclid') ? 'sim' : '',
-      dispositivo: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'celular' : 'computador',
-      tela: screen.width + 'x' + screen.height,
-      idioma: navigator.language || '',
-      detalhe: detalhe || '',
-      sessao: sessao()
-    };
-    var q = Object.keys(d).map(function (k) { return k + '=' + encodeURIComponent(d[k]); }).join('&');
-    var url = C.endpoint + '?' + q;
-    try {
-      fetch(url, { method: 'GET', mode: 'no-cors', keepalive: true });
+      var id = sessionStorage.getItem("tracker_sessao");
+      if (!id) {
+        id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+        sessionStorage.setItem("tracker_sessao", id);
+      }
+      return id;
     } catch (e) {
-      try { new Image().src = url; } catch (e2) {}
+      return "";
     }
   }
 
-  document.addEventListener('click', function (ev) {
-    var el = ev.target.closest ? ev.target.closest('[data-acao]') : null;
-    if (!el) return;
-    registrar(el.getAttribute('data-acao'), el.getAttribute('data-local'), el.getAttribute('data-msg'));
-  }, true);
+  function dispositivo() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|Tablet/i.test(ua)) return "tablet";
+    if (/Mobi|Android|iPhone/i.test(ua)) return "celular";
+    return "computador";
+  }
 
-  window.registrarClique = registrar;
+  function enviar(acao, local, detalhe) {
+    var q = new URLSearchParams(window.location.search);
+    var dados = {
+      site: cfg.site || "",
+      nicho: cfg.nicho || "",
+      acao: acao || "",
+      local: local || "",
+      pagina: window.location.pathname,
+      titulo: document.title || "",
+      origem: document.referrer || "",
+      utm_source: q.get("utm_source") || "",
+      utm_medium: q.get("utm_medium") || "",
+      utm_campaign: q.get("utm_campaign") || "",
+      utm_term: q.get("utm_term") || "",
+      gclid: q.get("gclid") ? "sim" : "",
+      dispositivo: dispositivo(),
+      tela: window.screen ? window.screen.width + "x" + window.screen.height : "",
+      idioma: navigator.language || "",
+      detalhe: detalhe || "",
+      sessao: sessao()
+    };
+    var url = endpoint + "?" + new URLSearchParams(dados).toString();
+    try {
+      fetch(url, { method: "GET", mode: "no-cors", keepalive: true }).catch(function () {});
+    } catch (e) { /* registro é opcional; nunca bloqueia a navegação */ }
+  }
+
+  function acaoDoHref(href) {
+    if (!href) return "";
+    if (href.indexOf("wa.me") !== -1 || href.indexOf("api.whatsapp.com") !== -1) return "whatsapp";
+    if (href.indexOf("tel:") === 0) return "ligar";
+    if (href.indexOf("danielmanfrin.adv.br") !== -1) return "site-oficial";
+    return "";
+  }
+
+  function localDoElemento(el) {
+    if (el.closest(".barra-fixa")) return "barra-fixa";
+    if (el.closest("header")) return "topo";
+    if (el.closest("footer")) return "rodape";
+    return "conteudo";
+  }
+
+  enviar("visualizacao", "conteudo", "");
+
+  document.addEventListener("click", function (ev) {
+    var link = ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!link) return;
+    var acao = acaoDoHref(link.getAttribute("href") || "");
+    if (!acao) return;
+    enviar(acao, localDoElemento(link), (link.textContent || "").trim().slice(0, 80));
+  }, true);
 })();
