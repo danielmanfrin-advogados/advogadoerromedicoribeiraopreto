@@ -1,5 +1,27 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/servicos/defesa-de-medicos",
+      "destination": "/servicos/orientacao-a-pacientes/",
+      "permanent": true
+    },
+    {
+      "source": "/servicos/defesa-de-medicos/",
+      "destination": "/servicos/orientacao-a-pacientes/",
+      "permanent": true
+    },
+    {
+      "source": "/servicos/processos-etico-profissionais",
+      "destination": "/servicos/orientacao-a-pacientes/",
+      "permanent": true
+    },
+    {
+      "source": "/servicos/processos-etico-profissionais/",
+      "destination": "/servicos/orientacao-a-pacientes/",
+      "permanent": true
+    }
+  ]
 }
